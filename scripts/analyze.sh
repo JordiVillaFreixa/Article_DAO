@@ -9,9 +9,9 @@ cat <<EOT >../analysis/analysis$1.sh
 #SBATCH -t 0-10:00
 
 pwd
-. "/home/jvilla/miniconda3/etc/profile.d/conda.sh"
+. "${CONDA_BASE:-$HOME/miniconda3}/etc/profile.d/conda.sh"
 conda init
-conda activate mdanalysis
+conda activate ${CONDA_ENV:-dao-md}
 python RMS.py $1
 
 EOT

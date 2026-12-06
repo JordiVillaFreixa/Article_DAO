@@ -88,7 +88,7 @@ def calc_RGYR(u,dataframedir,name):
 
     ax = rgyr_df.plot(title=name+': Radius of gyration',x=x_name, y=y_name,kind='line')
     ax.set_ylabel(r'R$_g$ ($\AA$)')
-    plt.savefig('../text/figures/'+name+'RG.png')
+    plt.savefig('./figures/'+name+'RG.png')
 
 
 def calc_RMSD(u,dataframedir,name):
@@ -107,7 +107,7 @@ def calc_RMSD(u,dataframedir,name):
 
     ax = rmsd_df.plot(title=name+': RMSD',x='Time (ps)', y=['Backbone'],kind='line')
     ax.set_ylabel(r'RMSD ($\AA$)')
-    plt.savefig('../text/figures/'+name+'RMSD.png')
+    plt.savefig('./figures/'+name+'RMSD.png')
 
 def calc_RMSF(u,parmfile,selection,dataframedir,name):
 
@@ -183,7 +183,7 @@ def calc_RMSF(u,parmfile,selection,dataframedir,name):
 
     ax = rmsf_df.plot(title=name+': RMSF',x=x_name, y=y_name,kind='line')
     ax.set_ylabel(r'RMSF ($\AA$)')
-    plt.savefig('../text/figures/'+name+'RMSF.png')
+    plt.savefig('./figures/'+name+'RMSF.png')
 
     # # Finally, generate a PDB file with the RMSF info in the B-factor column
     # Note!!! this needs the MDAnalysis.analysis.rms.RMSF, so I have to modify this function 
@@ -228,7 +228,7 @@ def generate_plots_mdout(name,run,resultsdir,dataframedir):
     for key, value in data.items():
         colnames=['Time (ps)',key]
         #print(colnames)
-        temp_df = pd.read_csv("summary."+key,names=colnames,sep='\s+',index_col=None)
+        temp_df = pd.read_csv("summary."+key,names=colnames,sep=r'\s+',index_col=None)
         if not temp_df.isnull().values.any():
             dataframes_list.append(temp_df)
             temp_df.to_csv(dataframedir+name+key+'.csv',index=False)
@@ -239,7 +239,7 @@ def generate_plots_mdout(name,run,resultsdir,dataframedir):
         dataframes_list[i].plot(x=colnames[0],y=Title_list[i])
         plt.ylabel(Ylabel_list[i])
         plt.title(name+': '+Title_list[i])
-        plt.savefig('../text/figures/'+name+Title_list[i]+'.png')
+        plt.savefig('./figures/'+name+Title_list[i]+'.png')
 
 ##############################################################################################
 ##############################################################################################
@@ -247,24 +247,28 @@ def generate_plots_mdout(name,run,resultsdir,dataframedir):
 import os
 import argparse
 
-def main(calc_name):
+def main(calc_name, folder='csuc'):
     backupdir = os.environ.get('BACKUPFOLDER')
+    if backupdir is None:
+        sys.exit('Error: define the $BACKUPFOLDER environment variable (see scripts/set_scratchdir.sh.example)')
+    os.makedirs('./figures', exist_ok=True)
+    os.makedirs('./data', exist_ok=True)
     run = 'md'
     dataframedir = './data/'
 
     # Define the possible calculations and their directories
     if calc_name == 'dao_noNAG':
-        resultsdir = backupdir + '/csuc/'
+        resultsdir = backupdir + '/' + folder + '/'
     elif calc_name == 'dao_noNAG_TRE5':
-        resultsdir = backupdir + '/csuc/'
+        resultsdir = backupdir + '/' + folder + '/'
     elif calc_name == 'dao_noNAG_TRE25':
-        resultsdir = backupdir + '/csuc/'
+        resultsdir = backupdir + '/' + folder + '/'
     elif calc_name == 'dao_noNAG_TRE100':
-        resultsdir = backupdir + '/csuc/'
+        resultsdir = backupdir + '/' + folder + '/'
     elif calc_name == 'dao_noNAG_TRE250':
-        resultsdir = backupdir + '/csuc/'
+        resultsdir = backupdir + '/' + folder + '/'
     elif calc_name == 'dao_noNAG_TRE500':
-        resultsdir = backupdir + '/csuc/'
+        resultsdir = backupdir + '/' + folder + '/'
     else:
         print(f"Error: Calculation '{calc_name}' is not recognized.")
         return
@@ -285,7 +289,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     # Call the main function with the argument provided
-    main(args.calc_name)
+    main(args.calc_name, args.folder)
 
 
 # backupdir=os.environ['BACKUPFOLDER']

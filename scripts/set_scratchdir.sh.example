@@ -1,30 +1,40 @@
 #!/bin/bash
 
+# Copy this file outside the repository (e.g. ~/set_scratchdir.sh), adapt it
+# to your machines and source it from your shell profile:
+#     source /path/to/set_scratchdir.sh
+#
+# Variables used by the scripts in this repository:
+#   SCRATCHDIR   folder where the MD calculations are run and stored
+#   INPUTDIR     the inputs/ folder of your clone of this repository
+#   BACKUPFOLDER folder where the results of the remote machines are collected
+#                (see analysis/rsync_output.sh), one subfolder per machine
+
 # Get the IP address of the machine
 #IP_ADDRESS=$(hostname -I | awk '{print $1}')
 #IP_ADDRESS=$(ip -4 addr show | grep -oP '(?<=inet\s)\d+(\.\d+){3}' | head -n 1)
 # mac OS
 IP_ADDRESS=$(ifconfig | grep 'inet ' | grep -v '127.0.0.1' | awk '{print $2}' | head -n 1)
 
-# Set SCRATCHDIR based on the IP address
+# Set SCRATCHDIR based on the IP address (the entries are only examples)
 case $IP_ADDRESS in
-    30.132.37.55)
-        export SCRATCHDIR="$HOME/scratchdir"
-        export -p INPUTDIR="$HOME/Github/Treball/Pau_TFG_DAO/inputs"
+    192.168.1.10)   # e.g. a cluster with a $SCRATCH variable (csuc, lapalma...)
+        export SCRATCHDIR="$SCRATCH"
+        export -p INPUTDIR="$HOME/GitHub/Article_DAO/inputs"
         ;;
-    192.168.133.2)
+    192.168.1.20)   # e.g. a workstation (lavandula...)
         export SCRATCHDIR="$HOME/scratch"
-        export -p INPUTDIR="$HOME/Github/Pau_TFG_DAO/inputs"
+        export -p INPUTDIR="$HOME/GitHub/Article_DAO/inputs"
         ;;
-    192.168.1.3)
-        export SCRATCHDIR="/path/to/scratchdir3"
-        ;;
-    *)
-        export SCRATCHDIR="/default/scratchdir"
+    *)              # any other computer (e.g. your laptop)
+        export SCRATCHDIR="${SCRATCH:-$HOME/scratch}"
+        export -p INPUTDIR="$HOME/GitHub/Article_DAO/inputs"
         ;;
 esac
+export BACKUPFOLDER="${BACKUPFOLDER:-$HOME/Backup}"
 
 # Optionally print variables for confirmation
-echo "env variables for AMBER in this computer:\n
+echo -e "env variables for AMBER in this computer:\n
 	SCRATCHDIR is set to: $SCRATCHDIR for $IP_ADDRESS\n
-        INPUTDIR is set to: $INPUTDIR\n
+	INPUTDIR is set to: $INPUTDIR\n
+	BACKUPFOLDER is set to: $BACKUPFOLDER\n"

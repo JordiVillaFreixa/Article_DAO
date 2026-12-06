@@ -1,3 +1,8 @@
+# This file is taken from https://github.com/DrrDom/rdkit-scripts (read_input.py)
+# Copyright (c) 2018 Pavel Polishchuk, distributed under the MIT License:
+# https://github.com/DrrDom/rdkit-scripts/blob/master/LICENSE.txt
+# It is used by PDB_work.ipynb to convert the trehalose SDF file into PDB.
+
 __author__ = 'pavel'
 
 import os

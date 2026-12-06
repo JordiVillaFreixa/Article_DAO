@@ -1,0 +1,36 @@
+# Approximate conda environment for this repository.
+#
+# The exact environments used during the original work were not recorded.
+# Known facts: the MD simulations were run with Amber/AmberTools 2023 (pmemd)
+# on the HPC machines, and the analysis notebooks were run with Python 3.12.
+# The versions below are those current on conda-forge in June 2025 (date of
+# the last commit of the original repository) and were checked to solve on
+# linux-64, osx-64 and osx-arm64. Adapt them to your own machine if needed.
+#
+# AmberTools (conda-forge) provides tleap, antechamber, prepgen, parmchk2,
+# pdb4amber, reduce, packmol, cpptraj, pytraj, ambpdb, sander and
+# process_mdout.perl. pmemd (used for the production runs) is part of the
+# licensed Amber package and must be installed separately
+# (https://ambermd.org/GetAmber.php). VMD is also installed separately.
+#
+#     conda env create -f environment.yml
+#     conda activate dao-md
+name: dao-md
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - ambertools=24.8
+  - openbabel=3.1.1
+  - mdanalysis=2.9.0
+  - numpy=2.2.6
+  - pandas=2.2.3
+  - matplotlib=3.10.3
+  - scipy=1.15.2
+  - rdkit=2025.03.3
+  - pubchempy=1.0.4
+  - requests=2.32.3
+  - nglview=3.1.4
+  - py3dmol=2.4.2
+  - jupyterlab=4.4.3
+  - ipywidgets=8.1.7

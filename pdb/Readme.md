@@ -35,7 +35,7 @@ sudo make install
 
 Download the original PDB file for the protein and accessory files for the coordinates of cofactors and sugars.
 
-This is a step by step collection of instructions for each fragmnent of the desired simulated system. Alternatively, use the [`PDB_work.ipynb`](https://github.com/JordiVillaFreixa/Pau_TFG_DAO/blob/main/pdb/PDB_work.ipynb) notebook to obtain the pdb and cif files. 
+This is a step by step collection of instructions for each fragment of the desired simulated system. Alternatively, use the [`PDB_work.ipynb`](PDB_work.ipynb) notebook to obtain the pdb and cif files. 
 
 ### The enzyme DAO
 ```
@@ -238,7 +238,7 @@ We can get the sdf from drugbank using
 ```
 wget -nc https://go.drugbank.com/structures/small_molecule_drugs/DB12310.sdf
 ```
-but, in this case, I used the [PDB_work.ipynb](https://github.com/JordiVillaFreixa/Pau_TFG_DAO/blob/main/pdb/PDB_work.ipynb) notebook to generate `trehalose.pdb`
+but, in this case, I used the [PDB_work.ipynb](PDB_work.ipynb) notebook to generate `trehalose.pdb`
 
 ```
 grep -v CONECT trehalose.pdb >trehalose_final.pdb
@@ -252,20 +252,20 @@ parmchk2 -i TRE.prepin -f prepi -o TRE.frcmod -a Y -s amber
 In order to build the systems containing the protein DAO and a certain number *n* of copies of the trehalose (TRE) molecule, we make use of `packmol`:
 
 ```
-packmol < packmol_dao_TRE.in
+packmol < packmol_dao_TRE<n>.in
 ```
 
-where `packmol_dao_TRE.in` is:
+where `packmol_dao_TRE<n>.in` is (here for *n* = 300):
 ```
 # All atoms from diferent molecules will be at least 2.0 Angstroms apart
-tolerance 6.0
+tolerance 2.0
 
 # The type of the files will be pdb
 filetype pdb
 add_amber_ter
 
 # The name of the output file
-output dao_noNAG_TRE.pdb
+output dao_noNAG_TRE300.pdb
 
 # put the COM of the solute at the center of the box
 # obtained from Chimera on dao_noNAG.pdb using Select + Tools/StructureAnalysis/Planes-Axes-Centroids 
@@ -294,6 +294,6 @@ structure trehalose_final.pdb
 end structure
 ```
 
-To facilitate the generation of a collection of systems with different number of trehalose molecules, check the script [`packmol_dao_TRE.sh`](https://github.com/JordiVillaFreixa/Pau_TFG_DAO/blob/main/pdb/packmol_dao_TRE.sh). Here is an example of file gerenated with DAO plus 500 trehalose molecules using such script:
+To facilitate the generation of a collection of systems with different number of trehalose molecules, check the script [`packmol_dao_TRE.sh`](packmol_dao_TRE.sh). Here is an example of file generated with DAO plus 500 trehalose molecules using such script:
 
-![TRE500](../text/figures/dao_noNAG_TRE500.png)
+![TRE500](../docs/img/dao_noNAG_TRE500.png)

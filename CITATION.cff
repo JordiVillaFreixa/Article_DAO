@@ -1,0 +1,33 @@
+# TODO before the Zenodo release:
+#   - replace the title with the final title of the article
+#   - complete/confirm the list of authors (and ORCIDs)
+#   - set the version and date-released of the release
+#   - once Zenodo has assigned it, add the DOI (identifiers) and the
+#     reference of the article (preferred-citation)
+cff-version: 1.2.0
+message: "If you use this material, please cite it as below."
+type: software
+title: "TODO: title of the article"
+authors:
+  - family-names: "Domínguez-Sorribas"
+    given-names: "Pau"
+    affiliation: "Universitat de Vic - Universitat Central de Catalunya"
+  - family-names: "Villà-Freixa"
+    given-names: "Jordi"
+    affiliation: "Universitat de Vic - Universitat Central de Catalunya"
+    orcid: "https://orcid.org/0000-0002-6359-3929"
+version: "1.0.0"
+date-released: "2026-12-06"
+license: MIT
+repository-code: "https://github.com/JordiVillaFreixa/Article_DAO"
+abstract: >-
+  Structure files, preparation scripts, simulation inputs and analysis tools
+  for the molecular dynamics simulations, with AMBER, of pea diamine oxidase
+  (DAO, PDB 1KSI) in water with 0, 5, 25, 100, 250 and 500 trehalose
+  molecules.
+keywords:
+  - molecular dynamics
+  - AMBER
+  - diamine oxidase
+  - trehalose
+  - protein stabilization

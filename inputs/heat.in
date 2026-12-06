@@ -10,10 +10,10 @@ Heat
   ntwx=100,      ! frequency to write the trajectory file
   ntwr=100,      ! frequency to write the restart file
   cut=8.0,
-  ntb=1,         ! constant volume perodic MD
+  ntb=1,         ! constant volume periodic MD
   ntp=0,
-  ntt=3, tempi=0.0, temp0=300.0, ! Berendsen
-  gamma_ln=2.0,  ! collision frequency for LÇangevin dynamics
+  ntt=3, tempi=0.0, temp0=300.0, ! Langevin thermostat
+  gamma_ln=2.0,  ! collision frequency for Langevin dynamics
   nmropt=1,
   ig=-1,
  /
