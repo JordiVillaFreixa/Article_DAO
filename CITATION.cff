@@ -1,23 +1,21 @@
-# TODO before the Zenodo release:
-#   - replace the title with the final title of the article
-#   - complete/confirm the list of authors (and ORCIDs)
-#   - set the version and date-released of the release
-#   - once Zenodo has assigned it, add the DOI (identifiers) and the
-#     reference of the article (preferred-citation)
+# TODO:
+#   - set the version and date-released when creating the release
+#   - after the Zenodo release, add its DOI under "identifiers"
+#   - after publication, add journal, year and DOI to "preferred-citation"
 cff-version: 1.2.0
-message: "If you use this material, please cite it as below."
+message: "If you use this material, please cite the article in preferred-citation and this repository."
 type: software
-title: "TODO: title of the article"
+title: "Molecular dynamics of pea diamine oxidase (DAO) with trehalose: supporting material for \"Trehalose improves the long-term storage stability of pea sprout-derived diamine oxidase produced on an industrial scale\""
 authors:
   - family-names: "Domínguez-Sorribas"
     given-names: "Pau"
-    affiliation: "Universitat de Vic - Universitat Central de Catalunya"
+    affiliation: "Department of Biosciences, Faculty of Sciences, Technology and Engineering, Universitat de Vic - Universitat Central de Catalunya, Spain"
   - family-names: "Villà-Freixa"
     given-names: "Jordi"
-    affiliation: "Universitat de Vic - Universitat Central de Catalunya"
+    affiliation: "Department of Biosciences, Faculty of Sciences, Technology and Engineering, Universitat de Vic - Universitat Central de Catalunya, Spain"
     orcid: "https://orcid.org/0000-0002-6359-3929"
 version: "1.0.0"
-date-released: "2026-12-06"
+date-released: "2026-12-07"
 license: MIT
 repository-code: "https://github.com/JordiVillaFreixa/Article_DAO"
 abstract: >-
@@ -31,3 +29,29 @@ keywords:
   - diamine oxidase
   - trehalose
   - protein stabilization
+preferred-citation:
+  type: article
+  title: "Trehalose improves the long-term storage stability of pea sprout-derived diamine oxidase produced on an industrial scale"
+  authors:
+    - family-names: "Alemany-Fornés"
+      given-names: "Marc"
+      affiliation: "Universitat Rovira i Virgili, Departament de Bioquímica i Biotecnologia, Nutrigenomics Research Group, Tarragona, Spain; DR Healthcare-Biotexia, Barcelona, Spain; Center of Environmental Food and Toxicological Technology (TecnATox), Tarragona, Spain"
+    - family-names: "Domínguez-Sorribas"
+      given-names: "Pau"
+      affiliation: "Department of Biosciences, Faculty of Sciences, Technology and Engineering, Universitat de Vic - Universitat Central de Catalunya, Spain"
+    - family-names: "Villà-Freixa"
+      given-names: "Jordi"
+      affiliation: "Department of Biosciences, Faculty of Sciences, Technology and Engineering, Universitat de Vic - Universitat Central de Catalunya, Spain"
+      orcid: "https://orcid.org/0000-0002-6359-3929"
+    - family-names: "Bori"
+      given-names: "Jaume"
+      affiliation: "DR Healthcare-Biotexia, Barcelona, Spain"
+    - family-names: "Calvo"
+      given-names: "Enrique"
+      affiliation: "Universitat Rovira i Virgili, Departament de Bioquímica i Biotecnologia, Nutrigenomics Research Group, Tarragona, Spain; Center of Environmental Food and Toxicological Technology (TecnATox), Tarragona, Spain; Institut d'Investigació Sanitària Pere Virgili, Tarragona, Spain"
+    - family-names: "Suárez"
+      given-names: "Manuel"
+      affiliation: "Universitat Rovira i Virgili, Departament de Bioquímica i Biotecnologia, Nutrigenomics Research Group, Tarragona, Spain; Center of Environmental Food and Toxicological Technology (TecnATox), Tarragona, Spain; Institut d'Investigació Sanitària Pere Virgili, Tarragona, Spain"
+    - family-names: "Muguerza"
+      given-names: "Begoña"
+      affiliation: "Universitat Rovira i Virgili, Departament de Bioquímica i Biotecnologia, Nutrigenomics Research Group, Tarragona, Spain; Center of Environmental Food and Toxicological Technology (TecnATox), Tarragona, Spain; Institut d'Investigació Sanitària Pere Virgili, Tarragona, Spain; CIBERobn Physiopathology of Obesity and Nutrition, Institute of Health Carlos III, Madrid, Spain"

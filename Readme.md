@@ -1,6 +1,10 @@
 # Molecular dynamics of pea diamine oxidase (DAO) with trehalose
 
-<!-- TODO before the Zenodo release: replace the heading above with the final title of the article and add the authors and the DOI of the article -->
+Supporting material for the article:
+
+> Marc Alemany-Fornés, Pau Domínguez-Sorribas, Jordi Villà-Freixa, Jaume Bori, Enrique Calvo, Manuel Suárez, Begoña Muguerza. *Trehalose improves the long-term storage stability of pea sprout-derived diamine oxidase produced on an industrial scale.*
+
+<!-- TODO after publication: add the journal reference and DOI of the article -->
 
 Repository with the structure files, preparation scripts, simulation inputs and analysis tools for the molecular dynamics (MD) simulations, with AMBER, of pea diamine oxidase (DAO, PDB code [1KSI](https://www.rcsb.org/structure/1KSI)) in water with 0, 5, 25, 100, 250 and 500 trehalose molecules.
 
@@ -88,9 +92,9 @@ Most of visualization is made with VMD. The [project's web side](https://www.ks.
 
 ## How to cite
 
-If you use this material, please cite the article and this repository (see [`CITATION.cff`](CITATION.cff)).
+If you use this material, please cite the article above and this repository (see [`CITATION.cff`](CITATION.cff)).
 
-<!-- TODO before the Zenodo release: add the reference of the article and the Zenodo DOI badge -->
+<!-- TODO after the Zenodo release: add the Zenodo DOI badge -->
 
 ## License
 
