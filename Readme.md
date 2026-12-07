@@ -10,7 +10,7 @@ Supporting material for the article:
 
 Repository with the structure files, preparation scripts, simulation inputs and analysis tools for the molecular dynamics (MD) simulations, with AMBER, of pea diamine oxidase (DAO, PDB code [1KSI](https://www.rcsb.org/structure/1KSI)) in water with 0, 5, 25, 100, 250 and 500 trehalose molecules.
 
-Work adapted from Pau Domínguez ([pauds01](https://github.com/pauds01)) [repo](https://github.com/pauds01/TFG_DAO) during his BSc final research work at the Degree of Biotecnology, Faculty of Sciences, Engineering and Technology, Universitat de Vic - Universitat Central de Catalunya. The work has been taken for completion by [Jordi Villà](https://github.com/JordiVillaFreixa) in [this repo](https://github.com/JordiVillaFreixa/Article_DAO) (formerly `Pau_TFG_DAO`).
+Work adapted from Pau Domínguez ([pauds01](https://github.com/pauds01)) [repo](https://github.com/pauds01/TFG_DAO) during his BSc final research work at the Degree of Biotecnology, Faculty of Sciences, Engineering and Technology, Universitat de Vic - Universitat Central de Catalunya. The work has been taken for completion by [Jordi Villà-Freixa](https://github.com/JordiVillaFreixa) in [this repo](https://github.com/JordiVillaFreixa/Article_DAO) (formerly `Pau_TFG_DAO`).
 
 ## Structure of this repo
 
@@ -61,9 +61,11 @@ conda env create -f environment.yml
 conda activate dao-md
 ```
 
-It includes AmberTools (`tleap`, `antechamber`, `packmol`, `cpptraj`, `pytraj`, ...), MDAnalysis, openbabel, rdkit and the jupyter tools. `pmemd`, used for the production runs, is part of the licensed Amber package and needs to be installed as described below.
+It includes AmberTools (`tleap`, `antechamber`, `packmol`, `cpptraj`, `pytraj`, ...), MDAnalysis, openbabel, rdkit and the jupyter tools. This is enough to prepare the systems (`pdb`, `prepare`) and to run the analysis (`analysis`), but not to run the production simulations, that use `pmemd` (see next section).
 
 ### AMBER
+
+`pmemd`, used for the simulations, is not part of AmberTools: it belongs to the Amber package (free for academic use, under license), that has to be compiled together with AmberTools. In HPC machines Amber is usually already available (e.g. `module load amber`), so you only need to install it in your own computer if you want to run the simulations there. In that case, the AmberTools of the conda environment are not needed in that machine, as they are also installed with Amber.
 
 Download the last versions of Amber and AmberTools from the [AMBER web site](https://ambermd.org/GetAmber.php). Then:
 
