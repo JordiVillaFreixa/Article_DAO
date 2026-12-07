@@ -1,5 +1,7 @@
 # Molecular dynamics of pea diamine oxidase (DAO) with trehalose
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24943050.svg)](https://doi.org/10.5281/zenodo.24943050)
+
 Supporting material for the article:
 
 > Marc Alemany-Fornés, Pau Domínguez-Sorribas, Jordi Villà-Freixa, Jaume Bori, Enrique Calvo, Manuel Suárez, Begoña Muguerza. *Trehalose improves the long-term storage stability of pea sprout-derived diamine oxidase produced on an industrial scale.*
@@ -92,9 +94,7 @@ Most of visualization is made with VMD. The [project's web side](https://www.ks.
 
 ## How to cite
 
-If you use this material, please cite the article above and this repository (see [`CITATION.cff`](CITATION.cff)).
-
-<!-- TODO after the Zenodo release: add the Zenodo DOI badge -->
+If you use this material, please cite the article above and this repository, archived in Zenodo with DOI [10.5281/zenodo.24943050](https://doi.org/10.5281/zenodo.24943050) (see also [`CITATION.cff`](CITATION.cff)).
 
 ## License
 
